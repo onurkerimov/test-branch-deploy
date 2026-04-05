@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
@@ -6,9 +6,35 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('theme') || 'auto'
+  })
+
+  useEffect(() => {
+    const root = document.documentElement
+
+    if (theme === 'auto') {
+      root.removeAttribute('data-theme')
+      localStorage.removeItem('theme')
+    } else {
+      root.setAttribute('data-theme', theme)
+      localStorage.setItem('theme', theme)
+    }
+  }, [theme])
+
+  const cycleTheme = () => {
+    setTheme(current => {
+      if (current === 'auto') return 'light'
+      if (current === 'light') return 'dark'
+      return 'auto'
+    })
+  }
 
   return (
     <>
+      <button className="theme-toggle" onClick={cycleTheme} title="Toggle theme">
+        {theme === 'auto' ? '🌓' : theme === 'light' ? '☀️' : '🌙'}
+      </button>
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
