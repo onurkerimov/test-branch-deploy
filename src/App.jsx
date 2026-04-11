@@ -1,120 +1,68 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+
+const COLORS = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff', '#5f27cd', '#01a3a4', '#f368e0']
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [bg, setBg] = useState('#1a1a2e')
+  const [clicks, setClicks] = useState(0)
+
+  const handlePick = (color) => {
+    setBg(color)
+    setClicks((c) => c + 1)
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <div style={{
+      minHeight: '100vh',
+      backgroundColor: bg,
+      transition: 'background-color 0.4s ease',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontFamily: 'system-ui, sans-serif',
+      color: '#fff',
+    }}>
+      <h1 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>Pick a color</h1>
+      <p style={{ opacity: 0.7, marginBottom: '2rem' }}>
+        {clicks === 0 ? 'Tap a swatch below' : `${clicks} color${clicks === 1 ? '' : 's'} picked`}
+      </p>
+      <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
+        {COLORS.map((color) => (
+          <button
+            key={color}
+            onClick={() => handlePick(color)}
+            aria-label={`Set background to ${color}`}
+            style={{
+              width: 56,
+              height: 56,
+              borderRadius: '50%',
+              border: bg === color ? '3px solid #fff' : '3px solid transparent',
+              backgroundColor: color,
+              cursor: 'pointer',
+              transform: bg === color ? 'scale(1.15)' : 'scale(1)',
+              transition: 'transform 0.2s, border 0.2s',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+            }}
+          />
+        ))}
+      </div>
+      <button
+        onClick={() => { setBg('#1a1a2e'); setClicks(0) }}
+        style={{
+          marginTop: '2rem',
+          padding: '8px 20px',
+          borderRadius: '8px',
+          border: '1px solid rgba(255,255,255,0.3)',
+          background: 'transparent',
+          color: '#fff',
+          cursor: 'pointer',
+          fontSize: '0.9rem',
+        }}
+      >
+        Reset
+      </button>
+    </div>
   )
 }
 
